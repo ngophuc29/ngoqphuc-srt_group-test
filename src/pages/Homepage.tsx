@@ -80,6 +80,17 @@ const HomePage: React.FC = () => {
   const [selectedTagsFilter, setSelectedTagsFilter] = useState<string[]>([]);
   const [view, setView] = useState<'list' | 'stats' | 'calendar'>('list');
   const driverRef = useRef<ReturnType<typeof driver> | null>(null);
+  const [showOnboardingModal, setShowOnboardingModal] = useState(false);
+
+  useEffect(() => {
+    const visited = localStorage.getItem("onboarding_visited");
+    if (!visited) {
+      const timer = setTimeout(() => {
+        setShowOnboardingModal(true);
+      }, 800);
+      return () => clearTimeout(timer);
+    }
+  }, []);
 
 
   useEffect(() => {
@@ -366,6 +377,47 @@ const HomePage: React.FC = () => {
           />
         </div>
       </div>
+      {showOnboardingModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 animate-fade-in">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-6 shadow-custom-lg border border-slate-100 dark:border-slate-800 transform transition-all duration-300 animate-scale-in">
+            <div className="flex flex-col items-center text-center space-y-4">
+              <div className="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-2">
+                <span className="text-3xl animate-bounce">👋</span>
+              </div>
+              <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">
+                Chào mừng bạn đến với To-Do App!
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Chào bạn! Đây là lần đầu tiên bạn ghé thăm ứng dụng. Bạn có muốn bắt đầu một chuyến tham quan nhanh (tour hướng dẫn) để làm quen với giao diện và các tính năng không?
+              </p>
+              
+              <div className="flex items-center gap-3 w-full pt-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowOnboardingModal(false);
+                    localStorage.setItem("onboarding_visited", "true");
+                  }}
+                  className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800 text-sm font-semibold text-slate-600 dark:text-slate-300 transition-all cursor-pointer"
+                >
+                  Để sau
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowOnboardingModal(false);
+                    localStorage.setItem("onboarding_visited", "true");
+                    startTour();
+                  }}
+                  className="flex-1 px-4 py-2.5 rounded-xl bg-primary hover:opacity-90 text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                >
+                  Bắt đầu ngay
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

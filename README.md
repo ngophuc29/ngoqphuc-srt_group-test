@@ -17,10 +17,7 @@ docker compose up --build -d
 ```
 
 ## 🔗 Deployed Web URL or APK file
-https://web-track-naver-todoapp-ngophuc29.vercel.app/
-
-## 🎥 Demo Video
-https://youtu.be/sMWVqYQuUic
+https://ngoqphuc-srt-group-test.vercel.app/
 
 ## 💻 Project Introduction
 
