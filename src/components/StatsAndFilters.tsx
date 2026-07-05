@@ -38,7 +38,7 @@ const StatsAndFilters = ({
 }: StatsAndFiltersProps & { totalTasksCount?: number }) => {
     return (
         <div className="flex flex-col gap-2 w-full">
-            <div className="flex items-center gap-2 w-full">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full">
                 <input
                     type="text"
                     placeholder="Tìm kiếm theo tên..."
@@ -46,51 +46,52 @@ const StatsAndFilters = ({
                     value={search}
                     onChange={e => setSearch(e.target.value)}
                 />
-                <select
-                    className="border rounded px-2 py-1 text-sm bg-white min-w-[120px]"
-                    value={priorityFilter}
-                    onChange={e => setPriorityFilter(e.target.value as "all" | "low" | "medium" | "high")}
-                >
-                    <option value="all">Độ ưu tiên</option>
-                    <option value="high">Cao</option>
-                    <option value="medium">Trung bình</option>
-                    <option value="low">Thấp</option>
-                </select>
-                <div className="min-w-[140px] max-w-[200px]">
-                    <Select
-                        isMulti
-                        options={allTags.map(tag => ({ value: tag, label: tag }))}
-                        value={selectedTagsFilter.map(tag => ({ value: tag, label: tag }))}
-                        onChange={selected => setSelectedTagsFilter(selected.map(opt => opt.value))}
-                        placeholder="Chọn tag..."
-                        classNamePrefix="react-select"
-                        styles={{
-                            control: (base) => ({ ...base, minHeight: '36px', height: '36px', fontSize: '14px', minWidth: 140, maxWidth: 200 }),
-                            valueContainer: (base) => ({
-                                ...base,
-                                padding: '0 4px',
-                                display: 'flex',
-                                flexWrap: 'nowrap',
-                                overflowX: 'auto',
-                                maxWidth: 200,
-                                whiteSpace: 'nowrap',
-                                alignItems: 'center',
-                                gap: '2px',
-                                scrollbarWidth: 'none',
-                                msOverflowStyle: 'none',
-                                '&::-webkit-scrollbar': {
-                                    display: 'none',
-                                },
-                            }),
-                            multiValue: (base) => ({ ...base, backgroundColor: '#e0f2fe', color: '#0369a1', minWidth: '40px', maxWidth: '70px', marginRight: 1, fontSize: '12px' }),
-                            menu: (base) => ({ ...base, zIndex: 9999 }),
-                        }}
-                    />
+                <div className="flex items-center gap-2 w-full sm:w-auto">
+                    <select
+                        className="border rounded px-2 py-1.5 text-sm bg-white flex-1 sm:flex-none sm:min-w-[120px] focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
+                        value={priorityFilter}
+                        onChange={e => setPriorityFilter(e.target.value as "all" | "low" | "medium" | "high")}
+                    >
+                        <option value="all">Độ ưu tiên</option>
+                        <option value="high">Cao</option>
+                        <option value="medium">Trung bình</option>
+                        <option value="low">Thấp</option>
+                    </select>
+                    <div className="flex-1 sm:flex-none sm:min-w-[140px] sm:max-w-[200px]">
+                        <Select
+                            isMulti
+                            options={allTags.map(tag => ({ value: tag, label: tag }))}
+                            value={selectedTagsFilter.map(tag => ({ value: tag, label: tag }))}
+                            onChange={selected => setSelectedTagsFilter(selected.map(opt => opt.value))}
+                            placeholder="Chọn tag..."
+                            classNamePrefix="react-select"
+                            styles={{
+                                control: (base) => ({ ...base, minHeight: '36px', height: '36px', fontSize: '14px', width: '100%' }),
+                                valueContainer: (base) => ({
+                                    ...base,
+                                    padding: '0 4px',
+                                    display: 'flex',
+                                    flexWrap: 'nowrap',
+                                    overflowX: 'auto',
+                                    whiteSpace: 'nowrap',
+                                    alignItems: 'center',
+                                    gap: '2px',
+                                    scrollbarWidth: 'none',
+                                    msOverflowStyle: 'none',
+                                    '&::-webkit-scrollbar': {
+                                        display: 'none',
+                                    },
+                                }),
+                                multiValue: (base) => ({ ...base, backgroundColor: '#e0f2fe', color: '#0369a1', minWidth: '40px', maxWidth: '70px', marginRight: 1, fontSize: '12px' }),
+                                menu: (base) => ({ ...base, zIndex: 9999 }),
+                            }}
+                        />
+                    </div>
                 </div>
             </div>
 
-            <div className="flex flex-row items-center justify-between gap-4 w-full">
-                <div className="flex gap-3">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 w-full mt-1">
+                <div className="flex flex-wrap gap-2 justify-center md:justify-start">
                     <Badge
                         variant="secondary"
                         className="bg-white/50 text-accent-foreground border-info/20"
@@ -118,7 +119,7 @@ const StatsAndFilters = ({
                         </Badge>
                     )}
                 </div>
-                <div className="flex flex-col gap-2 sm:flex-row">
+                <div className="flex flex-wrap gap-1.5 justify-center md:justify-end">
                     {(Object.keys(FilterType) as Array<keyof typeof FilterType>).map((type) => {
                         let count = 0;
                         if (type === 'all') count = totalTasksCount || 0;

@@ -83,7 +83,7 @@ const TagManager: React.FC<TagManagerProps> = ({ tags, onAdd, onRemove }) => {
                     type="button" onClick={handleAdd}
                     variant="default"
                     size="lg"
-                    className="px-6 self-end"
+                    className="w-full sm:w-auto px-6 sm:self-end"
                     disabled={!input.trim() || tags.includes(input.trim())}
                 >
                     Add Tag

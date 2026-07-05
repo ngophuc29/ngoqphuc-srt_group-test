@@ -272,9 +272,11 @@ const HomePage: React.FC = () => {
       <div className="container relative z-10 mx-auto">
         <div className="w-full max-w-4xl p-6 mx-auto space-y-4">
           {/* Đầu Trang */}
-          <div className="flex justify-center items-center">
-            <span>Bạn là người mới? Hãy bấm vào đây để tìm hiểu thêm về luồng hoạt động nhé.</span>
-            <button onClick={startTour} className="ml-4 px-4 py-2 rounded bg-primary text-white font-semibold shadow hover:bg-primary-dark transition text-right" type="button">Hướng dẫn</button>
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-3 p-3 bg-primary/5 rounded-xl border border-primary/10 text-center sm:text-left">
+            <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+              👋 Bạn là người mới? Hãy xem qua hướng dẫn nhanh để làm quen nhé!
+            </span>
+            <button onClick={startTour} className="w-full sm:w-auto px-4 py-2 rounded bg-primary text-white font-semibold shadow hover:bg-primary-dark transition-all hover:scale-105 active:scale-95 cursor-pointer text-sm shrink-0" type="button">Hướng dẫn</button>
           </div>
           <div className="flex justify-center items-center">
             <Header />
